@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="NEXUS AI assistant web application starter." />
+    <title>NEXUS — AI assistant</title>
+    <link rel="stylesheet" href="src/styles.css" />
+    <script src="src/main.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="NEXUS home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NEXUS</span>
+        </a>
+        <span class="connection-status"><span class="status-dot"></span> Starter workspace</span>
+      </header>
+
+      <section class="chat" aria-labelledby="welcome-title">
+        <div class="welcome">
+          <span class="eyebrow">YOUR AI WORKSPACE</span>
+          <h1 id="welcome-title">A clearer way<br />to think forward.</h1>
+          <p>Ask a question, explore an idea, or bring a task into focus.</p>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite" aria-label="Conversation"></div>
+
+        <form id="prompt-form" class="composer">
+          <label class="visually-hidden" for="prompt-input">Message NEXUS</label>
+          <textarea id="prompt-input" name="prompt" rows="1" maxlength="2000" placeholder="Message NEXUS..." required></textarea>
+          <button class="send-button" type="submit" aria-label="Send message">
+            <span aria-hidden="true">&uarr;</span>
+          </button>
+          <p class="composer-note">NEXUS is a starter UI. Connect an AI provider to enable responses.</p>
+        </form>
+      </section>
+      <footer>Built for what comes next.</footer>
+    </main>
+  </body>
+</html>
