@@ -1,20 +1,63 @@
+
 const form = document.querySelector("#prompt-form");
 const input = document.querySelector("#prompt-input");
 const messages = document.querySelector("#messages");
 
-form.addEventListener("submit", (event) => {
+const NEXUS_API = "https://nexus-ai.dariomira26.workers.dev";
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const prompt = input.value.trim();
 
   if (!prompt) return;
 
   addMessage(prompt, "user");
-  addMessage(
-    "Your message is ready. Connect an AI provider to enable NEXUS responses.",
-    "assistant",
-  );
+
   input.value = "";
   input.focus();
+
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  if (submitButton) submitButton.disabled = true;
+
+  const loadingMessage = addMessage(
+    "NEXUS está pensando...",
+    "assistant"
+  );
+
+  try {
+    const response = await fetch(NEXUS_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: prompt
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Error de conexión.");
+    }
+
+    if (!data.answer) {
+      throw new Error("NEXUS no ha recibido una respuesta válida.");
+    }
+
+    loadingMessage.textContent = data.answer;
+
+  } catch (error) {
+    console.error("Error de NEXUS:", error);
+
+    loadingMessage.textContent =
+      "No he podido conectar con mi cerebro. Inténtalo de nuevo.";
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+    input.focus();
+  }
 });
 
 input.addEventListener("input", () => {
@@ -24,8 +67,15 @@ input.addEventListener("input", () => {
 
 function addMessage(text, role) {
   const message = document.createElement("p");
+
   message.className = `message message--${role}`;
   message.textContent = text;
+
   messages.append(message);
-  message.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  message.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+  return message;
 }
