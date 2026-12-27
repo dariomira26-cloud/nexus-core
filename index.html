@@ -1,31 +1,66 @@
 
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#030914" />
-    <meta name="description" content="NEXUS - Asistente de inteligencia artificial." />
-    <title>NEXUS — AI SYSTEM</title>
-    <link rel="stylesheet" href="src/styles.css" />
-    <script src="src/main.js" defer></script>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030914" />
+  <meta name="description" content="NEXUS - Asistente de inteligencia artificial." />
+  <title>NEXUS — AI SYSTEM</title>
+  <link rel="stylesheet" href="src/styles.css" />
+  <script src="src/main.js" defer></script>
+</head>
 
-  <body>
-    <main class="app-shell">
+<body>
+  <main class="app-shell">
 
-      <header class="topbar">
-        <a class="brand" href="./" aria-label="NEXUS inicio">
-          <span class="brand-mark" aria-hidden="true">N</span>
-          <span>NEXUS</span>
-        </a>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="NEXUS inicio">
+        <span class="brand-mark">N</span>
+        <span>NEXUS</span>
+      </a>
 
-        <span class="connection-status">
-          <span class="status-dot"></span>
-          SISTEMA EN LÍNEA
-        </span>
-      </header>
+      <span class="connection-status">
+        <span class="status-dot"></span>
+        SISTEMA EN LÍNEA
+      </span>
+    </header>
 
+    <div class="dashboard">
+
+      <!-- PANEL IZQUIERDO -->
+      <aside class="side-panel left-panel">
+        <div class="panel-heading">
+          <span class="panel-symbol">◈</span>
+          MEMORIA CENTRAL
+        </div>
+
+        <div class="panel-content">
+          <div class="system-item">
+            <span class="system-label">MEMORIA LOCAL</span>
+            <span class="system-value online">ACTIVA</span>
+          </div>
+
+          <div class="system-item">
+            <span class="system-label">RECUERDOS</span>
+            <span class="system-value">PERSISTENTES</span>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <div class="memory-display">
+            <span class="system-label">BASE DE CONOCIMIENTO</span>
+            <div class="memory-icon">⬡</div>
+            <p>Almacenamiento de recuerdos operativo.</p>
+          </div>
+
+          <div class="panel-footer">
+            NEXUS MEMORY CORE
+          </div>
+        </div>
+      </aside>
+
+      <!-- ZONA CENTRAL -->
       <section class="chat" aria-labelledby="welcome-title">
 
         <div class="welcome">
@@ -34,7 +69,7 @@
           <p>Su asistente personal de inteligencia artificial.</p>
         </div>
 
-        <!-- REACTOR CENTRAL -->
+        <!-- REACTOR -->
         <div class="reactor-section">
 
           <div class="reactor" role="img"
@@ -61,7 +96,6 @@
           <p class="reactor-description">
             SISTEMA DE INTELIGENCIA ACTIVO
           </p>
-
         </div>
 
         <!-- CONVERSACIÓN -->
@@ -84,28 +118,70 @@
             rows="1"
             maxlength="2000"
             placeholder="¿En qué puedo ayudarle, señor Mira?"
-            required>
-          </textarea>
+            required></textarea>
 
-          <button
-            class="send-button"
-            type="submit"
-            aria-label="Enviar mensaje">
+          <button class="send-button"
+                  type="submit"
+                  aria-label="Enviar mensaje">
             <span aria-hidden="true">&uarr;</span>
           </button>
 
           <p class="composer-note">
             NEXUS AI · ADVANCED ASSISTANT
           </p>
-
         </form>
 
       </section>
 
-      <footer>
-        NEXUS CORE SYSTEMS · VERSION 1.0
-      </footer>
+      <!-- PANEL DERECHO -->
+      <aside class="side-panel right-panel">
+        <div class="panel-heading">
+          <span class="panel-symbol">⌬</span>
+          ESTADO DEL SISTEMA
+        </div>
 
-    </main>
-  </body>
+        <div class="panel-content">
+
+          <div class="system-item">
+            <span class="system-label">NÚCLEO</span>
+            <span class="system-value online">OPERATIVO</span>
+          </div>
+
+          <div class="system-item">
+            <span class="system-label">CONEXIÓN IA</span>
+            <span class="system-value online">CONECTADA</span>
+          </div>
+
+          <div class="system-item">
+            <span class="system-label">INTERFAZ</span>
+            <span class="system-value">VERSION 1.0</span>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <div class="activity-display">
+            <span class="system-label">ACTIVIDAD DEL NÚCLEO</span>
+            <div class="activity-bars">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+            <p>Monitorización visual activa.</p>
+          </div>
+
+          <div class="panel-footer">
+            SYSTEM MONITOR
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer>
+      NEXUS CORE SYSTEMS · VERSION 1.0
+    </footer>
+
+  </main>
+</body>
 </html>
