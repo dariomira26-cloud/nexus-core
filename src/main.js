@@ -2,6 +2,7 @@
 const form = document.querySelector("#prompt-form");
 const input = document.querySelector("#prompt-input");
 const messages = document.querySelector("#messages");
+const reactor = document.querySelector(".reactor");
 
 const NEXUS_API = "https://nexus-ai.dariomira26.workers.dev";
 
@@ -11,6 +12,33 @@ const HISTORY_KEY = "nexus_core_history_v1";
 const MAX_HISTORY = 19;
 const MAX_MEMORIES = 5;
 
+// Control del reactor holográfico
+function setReactorThinking(isThinking) {
+  if (!reactor) return;
+
+  reactor.classList.toggle("reactor-thinking", isThinking);
+}
+
+// Cargar información guardada
+function loadData(key, fallback) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+// Guardar información
+function saveData(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (error) {
+    console.error("No se pudo guardar la información:", error);
+  }
+}
+
+// Recuperar historial
 let conversationHistory = loadData(HISTORY_KEY, [])
   .filter(item =>
     item &&
@@ -21,6 +49,7 @@ let conversationHistory = loadData(HISTORY_KEY, [])
   )
   .slice(-MAX_HISTORY);
 
+// Recuperar recuerdos
 let memories = loadData(MEMORY_KEY, [])
   .filter(item => typeof item === "string")
   .slice(-MAX_MEMORIES);
@@ -28,31 +57,11 @@ let memories = loadData(MEMORY_KEY, [])
 saveData(HISTORY_KEY, conversationHistory);
 saveData(MEMORY_KEY, memories);
 
-// Cargar información del navegador
-function loadData(key, fallback) {
-  try {
-    const data = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(data) ? data : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-// Guardar información en el navegador
-function saveData(key, data) {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-  } catch (error) {
-    console.error("No se pudo guardar la información:", error);
-  }
-}
-
 // Guardar un recuerdo
 function saveMemory(text) {
   const fact = text.trim();
 
   if (!fact || fact.length > 200) return false;
-
   if (memories.includes(fact)) return false;
 
   memories.push(fact);
@@ -68,7 +77,7 @@ function forgetMemories() {
   saveData(MEMORY_KEY, memories);
 }
 
-// Mostrar los recuerdos
+// Mostrar recuerdos
 function showMemories() {
   if (memories.length === 0) {
     addMessage(
@@ -87,11 +96,12 @@ function showMemories() {
   );
 }
 
-// Recuperar el historial al abrir NEXUS
+// Recuperar conversación al abrir NEXUS
 conversationHistory.forEach(item => {
   addMessage(item.content, item.role);
 });
 
+// Enviar mensajes
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -103,7 +113,7 @@ form.addEventListener("submit", async (event) => {
 
   const lowerPrompt = prompt.toLowerCase();
 
-  // Comando para guardar recuerdos
+  // Guardar recuerdos
   if (lowerPrompt.startsWith("recuerda que ")) {
     const fact = prompt.slice("recuerda que ".length).trim();
 
@@ -124,7 +134,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Comando para consultar recuerdos
+  // Consultar recuerdos
   if (lowerPrompt === "mis recuerdos") {
     showMemories();
     input.value = "";
@@ -132,7 +142,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Comando para borrar recuerdos
+  // Borrar recuerdos
   if (lowerPrompt === "olvida todos mis recuerdos") {
     forgetMemories();
 
@@ -167,8 +177,11 @@ form.addEventListener("submit", async (event) => {
     "assistant"
   );
 
+  // Activar reactor
+  setReactorThinking(true);
+
   try {
-    // Preparar los recuerdos como contexto
+    // Preparar recuerdos como contexto
     const memoryContext = {
       role: "user",
       content:
@@ -179,7 +192,7 @@ form.addEventListener("submit", async (event) => {
         "\nUtiliza esta información como contexto cuando sea relevante."
     };
 
-    // Enviar recuerdos e historial al servidor
+    // Enviar petición al servidor
     const response = await fetch(NEXUS_API, {
       method: "POST",
       headers: {
@@ -217,7 +230,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Error de NEXUS:", error);
 
-    // Retirar el mensaje del historial si falla la petición
+    // Retirar mensaje fallido del historial
     conversationHistory.pop();
     saveData(HISTORY_KEY, conversationHistory);
 
@@ -225,12 +238,15 @@ form.addEventListener("submit", async (event) => {
       "Error de NEXUS: " + error.message;
 
   } finally {
+    // Desactivar reactor al terminar
+    setReactorThinking(false);
+
     if (submitButton) submitButton.disabled = false;
     input.focus();
   }
 });
 
-// Ajustar automáticamente el tamaño del cuadro de texto
+// Ajustar tamaño del cuadro de texto
 input.addEventListener("input", () => {
   input.style.height = "auto";
   input.style.height = `${input.scrollHeight}px`;
