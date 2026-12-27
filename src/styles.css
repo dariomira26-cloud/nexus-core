@@ -462,3 +462,232 @@ footer {
     0 0 70px rgb(41 202 255 / 90%),
     inset 0 0 35px rgb(41 202 255 / 75%);
 }
+
+/* =====================================
+   NEXUS 1.0 - HOLOGRAPHIC DASHBOARD
+===================================== */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(180px, 230px) minmax(0, 1fr) minmax(180px, 230px);
+  align-items: start;
+  gap: 22px;
+  padding: 38px 0;
+}
+
+.side-panel {
+  margin-top: 85px;
+  min-width: 0;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(41 202 255 / 28%);
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, rgb(13 43 65 / 75%), rgb(3 14 27 / 90%));
+  box-shadow:
+    0 0 18px rgb(41 202 255 / 8%),
+    inset 0 0 22px rgb(41 202 255 / 5%);
+}
+
+.side-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 17px 14px;
+  border-bottom: 1px solid rgb(41 202 255 / 20%);
+  color: #bceeff;
+  font-family: Manrope, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.panel-symbol {
+  color: var(--cyan);
+  font-size: 19px;
+  text-shadow: 0 0 12px var(--cyan);
+}
+
+.panel-content {
+  padding: 17px 14px;
+}
+
+.system-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(41 202 255 / 10%);
+}
+
+.system-label {
+  color: #648da7;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+.system-value {
+  color: #c9eaff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.system-value.online {
+  color: #42f5b0;
+  text-shadow: 0 0 10px rgb(66 245 176 / 35%);
+}
+
+.panel-divider {
+  height: 1px;
+  margin: 20px 0;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: .35;
+}
+
+.memory-display,
+.activity-display {
+  padding: 10px 0;
+}
+
+.memory-icon {
+  display: grid;
+  width: 65px;
+  height: 65px;
+  place-items: center;
+  margin: 20px auto;
+  border: 1px solid rgb(41 202 255 / 50%);
+  border-radius: 50%;
+  color: var(--cyan);
+  font-size: 35px;
+  text-shadow: 0 0 20px var(--cyan);
+  box-shadow:
+    0 0 20px rgb(41 202 255 / 15%),
+    inset 0 0 18px rgb(41 202 255 / 10%);
+}
+
+.memory-display p,
+.activity-display p {
+  color: #7897ad;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.activity-bars {
+  display: flex;
+  height: 65px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 18px 0;
+}
+
+.activity-bars span {
+  width: 5px;
+  height: 20%;
+  border-radius: 5px;
+  background: var(--cyan);
+  box-shadow: 0 0 9px rgb(41 202 255 / 65%);
+  animation: activity-wave 1s ease-in-out infinite alternate;
+}
+
+.activity-bars span:nth-child(3n) {
+  animation-delay: .3s;
+}
+
+.activity-bars span:nth-child(3n + 1) {
+  animation-delay: .6s;
+}
+
+.activity-bars span:nth-child(4n) {
+  animation-delay: .15s;
+}
+
+@keyframes activity-wave {
+  from { height: 15%; opacity: .45; }
+  to { height: 95%; opacity: 1; }
+}
+
+.panel-footer {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(41 202 255 / 12%);
+  color: #527b95;
+  font-size: 8px;
+  letter-spacing: .15em;
+  text-align: center;
+}
+
+/* AJUSTES PARA TABLETS */
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .chat {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .side-panel {
+    margin-top: 0;
+    min-height: 250px;
+  }
+}
+
+/* AJUSTES PARA MÓVILES */
+@media (max-width: 520px) {
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 0;
+  }
+
+  .chat {
+    order: 0;
+    padding-top: 15px;
+  }
+
+  .left-panel {
+    order: 1;
+  }
+
+  .right-panel {
+    order: 2;
+  }
+
+  .side-panel {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .panel-content {
+    padding: 12px 16px;
+  }
+
+  .panel-footer {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-bars span {
+    animation: none;
+  }
+}
