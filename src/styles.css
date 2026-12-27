@@ -441,3 +441,24 @@ footer {
     animation: none !important;
   }
 }
+/* NEXUS 1.0 - REACTOR EN PROCESO */
+
+.reactor.reactor-thinking .reactor-ring-outer {
+  animation-duration: 3s;
+}
+
+.reactor.reactor-thinking .reactor-ring-middle {
+  animation-duration: 2s;
+}
+
+.reactor.reactor-thinking .reactor-ring-inner {
+  animation-duration: 4s;
+}
+
+.reactor.reactor-thinking .reactor-core {
+  animation-duration: 0.8s;
+  box-shadow:
+    0 0 28px #29caff,
+    0 0 70px rgb(41 202 255 / 90%),
+    inset 0 0 35px rgb(41 202 255 / 75%);
+}
