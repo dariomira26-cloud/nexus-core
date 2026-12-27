@@ -78,8 +78,8 @@ form.addEventListener("submit", async (event) => {
     // Retiramos el mensaje que no pudo procesarse
     conversationHistory.pop();
 
-    loadingMessage.textContent =
-      "No he podido conectar con mi cerebro. Inténtalo de nuevo.";
+loadingMessage.textContent =
+  "Error de NEXUS: " + error.message;
 
   } finally {
     if (submitButton) submitButton.disabled = false;
