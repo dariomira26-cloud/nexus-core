@@ -1,43 +1,111 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1020" />
-    <meta name="description" content="NEXUS AI assistant web application starter." />
-    <title>NEXUS — AI assistant</title>
+    <meta name="theme-color" content="#030914" />
+    <meta name="description" content="NEXUS - Asistente de inteligencia artificial." />
+    <title>NEXUS — AI SYSTEM</title>
     <link rel="stylesheet" href="src/styles.css" />
     <script src="src/main.js" defer></script>
   </head>
+
   <body>
     <main class="app-shell">
+
       <header class="topbar">
-        <a class="brand" href="./" aria-label="NEXUS home">
+        <a class="brand" href="./" aria-label="NEXUS inicio">
           <span class="brand-mark" aria-hidden="true">N</span>
           <span>NEXUS</span>
         </a>
-        <span class="connection-status"><span class="status-dot"></span> Starter workspace</span>
+
+        <span class="connection-status">
+          <span class="status-dot"></span>
+          SISTEMA EN LÍNEA
+        </span>
       </header>
 
       <section class="chat" aria-labelledby="welcome-title">
+
         <div class="welcome">
-          <span class="eyebrow">YOUR AI WORKSPACE</span>
-          <h1 id="welcome-title">A clearer way<br />to think forward.</h1>
-          <p>Ask a question, explore an idea, or bring a task into focus.</p>
+          <span class="eyebrow">ADVANCED INTELLIGENCE SYSTEM</span>
+          <h1 id="welcome-title">NEXUS<span class="accent-text">.</span></h1>
+          <p>Su asistente personal de inteligencia artificial.</p>
         </div>
 
-        <div id="messages" class="messages" aria-live="polite" aria-label="Conversation"></div>
+        <!-- REACTOR CENTRAL -->
+        <div class="reactor-section">
 
+          <div class="reactor" role="img"
+               aria-label="Núcleo gráfico de NEXUS">
+
+            <div class="reactor-ring reactor-ring-outer"></div>
+            <div class="reactor-ring reactor-ring-middle"></div>
+            <div class="reactor-ring reactor-ring-inner"></div>
+
+            <div class="reactor-orbit reactor-orbit-one"></div>
+            <div class="reactor-orbit reactor-orbit-two"></div>
+
+            <div class="reactor-core">
+              <span>N</span>
+            </div>
+
+          </div>
+
+          <div class="reactor-label">
+            <span class="reactor-indicator"></span>
+            NEXUS CORE
+          </div>
+
+          <p class="reactor-description">
+            SISTEMA DE INTELIGENCIA ACTIVO
+          </p>
+
+        </div>
+
+        <!-- CONVERSACIÓN -->
+        <div id="messages"
+             class="messages"
+             aria-live="polite"
+             aria-label="Conversación">
+        </div>
+
+        <!-- CAMPO DE MENSAJES -->
         <form id="prompt-form" class="composer">
-          <label class="visually-hidden" for="prompt-input">Message NEXUS</label>
-          <textarea id="prompt-input" name="prompt" rows="1" maxlength="2000" placeholder="Message NEXUS..." required></textarea>
-          <button class="send-button" type="submit" aria-label="Send message">
+
+          <label class="visually-hidden" for="prompt-input">
+            Mensaje para NEXUS
+          </label>
+
+          <textarea
+            id="prompt-input"
+            name="prompt"
+            rows="1"
+            maxlength="2000"
+            placeholder="¿En qué puedo ayudarle, señor Mira?"
+            required>
+          </textarea>
+
+          <button
+            class="send-button"
+            type="submit"
+            aria-label="Enviar mensaje">
             <span aria-hidden="true">&uarr;</span>
           </button>
-          <p class="composer-note">NEXUS is a starter UI. Connect an AI provider to enable responses.</p>
+
+          <p class="composer-note">
+            NEXUS AI · ADVANCED ASSISTANT
+          </p>
+
         </form>
+
       </section>
-      <footer>Built for what comes next.</footer>
+
+      <footer>
+        NEXUS CORE SYSTEMS · VERSION 1.0
+      </footer>
+
     </main>
   </body>
 </html>
