@@ -216,7 +216,7 @@ form.addEventListener("submit", async (event) => {
       throw new Error("NEXUS no ha recibido una respuesta válida.");
     }
 
-    loadingMessage.textContent = data.answer;
+    await typeMessage(loadingMessage, data.answer);
 
     // Guardar respuesta de NEXUS
     conversationHistory.push({
