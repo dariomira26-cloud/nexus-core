@@ -781,3 +781,27 @@ footer {
   border-color: var(--cyan);
   box-shadow: 0 0 14px rgb(41 202 255 / 35%);
 }
+/* NEXUS 1.0.1 - ENTRADA HOLOGRÁFICA */
+
+.message {
+  transform-origin: center;
+  animation: hologramEntry 0.65s ease-out both;
+}
+
+.message--assistant {
+  text-shadow: 0 0 8px rgb(41 202 255 / 15%);
+}
+
+@keyframes hologramEntry {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
