@@ -691,3 +691,71 @@ footer {
     animation: none;
   }
 }
+/* =================================
+   NEXUS 1.0.1 - DYNAMIC INTERFACE
+================================= */
+
+/* Entrada holográfica de mensajes */
+
+.message {
+  animation: nexus-message-entry 0.55s ease-out both;
+  position: relative;
+}
+
+.message--assistant {
+  border-left: 2px solid var(--cyan);
+  box-shadow:
+    0 0 12px rgb(41 202 255 / 8%),
+    inset 0 0 12px rgb(41 202 255 / 3%);
+}
+
+/* Efecto de aparición */
+
+@keyframes nexus-message-entry {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: brightness(1.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+}
+
+/* Iluminación dinámica */
+
+.message--assistant {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.message--assistant:hover {
+  border-color: rgb(41 202 255 / 55%);
+  box-shadow: 0 0 18px rgb(41 202 255 / 12%);
+}
+
+/* Indicador de actividad */
+
+.message--assistant::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 15%;
+  height: 70%;
+  width: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 9px var(--cyan);
+  opacity: 0.7;
+}
+
+/* Compatibilidad con movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    animation: none;
+  }
+}
