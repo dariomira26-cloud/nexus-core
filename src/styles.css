@@ -759,3 +759,25 @@ footer {
     animation: none;
   }
 }
+/* NEXUS 1.0.1 - REACTOR INTELIGENTE */
+
+.reactor.reactor-thinking::before {
+  animation-duration: 0.8s;
+  opacity: 1;
+  background: rgb(0 174 255 / 35%);
+}
+
+.reactor.reactor-thinking .reactor-core {
+  animation-duration: 0.5s;
+  filter: brightness(1.35);
+}
+
+.reactor.reactor-thinking .reactor-ring-outer,
+.reactor.reactor-thinking .reactor-ring-middle {
+  filter: brightness(1.5);
+}
+
+.reactor.reactor-thinking .reactor-orbit {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px rgb(41 202 255 / 35%);
+}
