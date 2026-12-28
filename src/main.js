@@ -270,7 +270,7 @@ async function typeMessage(element, text) {
     element.textContent += word;
 
     if (word.trim()) {
-      await new Promise(resolve => setTimeout(resolve, 35));
+      await new Promise(resolve => setTimeout(resolve, 85));
     }
 
     messages.scrollTop = messages.scrollHeight;
