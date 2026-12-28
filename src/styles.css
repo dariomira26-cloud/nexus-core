@@ -805,3 +805,25 @@ footer {
     filter: blur(0);
   }
 }
+/* NEXUS 1.0.1 - PROFUNDIDAD HOLOGRÁFICA */
+
+.message--assistant {
+  animation: nexusHologram 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center left;
+}
+
+@keyframes nexusHologram {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) translateZ(-45px) translateY(12px);
+    filter: blur(7px) brightness(1.8);
+    text-shadow: 0 0 20px #29caff;
+  }
+
+  100% {
+    opacity: 1;
+    transform: perspective(600px) translateZ(0) translateY(0);
+    filter: blur(0) brightness(1);
+    text-shadow: 0 0 8px rgb(41 202 255 / 15%);
+  }
+}
