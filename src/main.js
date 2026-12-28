@@ -251,7 +251,31 @@ input.addEventListener("input", () => {
   input.style.height = "auto";
   input.style.height = `${input.scrollHeight}px`;
 });
+// Escritura progresiva de NEXUS
+async function typeMessage(element, text) {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
+  if (reducedMotion) {
+    element.textContent = text;
+    return;
+  }
+
+  element.textContent = "";
+
+  const words = text.split(/(\s+)/);
+
+  for (const word of words) {
+    element.textContent += word;
+
+    if (word.trim()) {
+      await new Promise(resolve => setTimeout(resolve, 35));
+    }
+
+    messages.scrollTop = messages.scrollHeight;
+  }
+}
 // Crear mensajes en pantalla
 function addMessage(text, role) {
   const message = document.createElement("p");
