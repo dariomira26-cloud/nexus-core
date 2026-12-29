@@ -4,7 +4,7 @@ const input = document.querySelector("#prompt-input");
 const messages = document.querySelector("#messages");
 const reactor = document.querySelector(".reactor");
 
-const NEXUS_API = "https://nexus-ai.dariomira26.workers.dev";
+https://nexus-ai.dariomira26.workers.dev  
 
 const MEMORY_KEY = "nexus_core_memory_v1";
 const HISTORY_KEY = "nexus_core_history_v1";
