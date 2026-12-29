@@ -1,10 +1,10 @@
-
 const form = document.querySelector("#prompt-form");
 const input = document.querySelector("#prompt-input");
 const messages = document.querySelector("#messages");
 const reactor = document.querySelector(".reactor");
 
-https://nexus-ai.dariomira26.workers.dev  
+// CONEXIÓN CON EL SERVIDOR NEXUS
+const NEXUS_API = "https://nexus-ai.dariomira26.workers.dev";
 
 const MEMORY_KEY = "nexus_core_memory_v1";
 const HISTORY_KEY = "nexus_core_history_v1";
@@ -12,14 +12,18 @@ const HISTORY_KEY = "nexus_core_history_v1";
 const MAX_HISTORY = 19;
 const MAX_MEMORIES = 5;
 
-// Control del reactor holográfico
+// Comprobar elementos principales
+if (!form || !input || !messages) {
+  console.error("NEXUS: No se han encontrado los elementos principales.");
+} else {
+
+// CONTROL DEL REACTOR
 function setReactorThinking(isThinking) {
   if (!reactor) return;
-
   reactor.classList.toggle("reactor-thinking", isThinking);
 }
 
-// Cargar información guardada
+// CARGAR INFORMACIÓN
 function loadData(key, fallback) {
   try {
     const data = JSON.parse(localStorage.getItem(key));
@@ -29,7 +33,7 @@ function loadData(key, fallback) {
   }
 }
 
-// Guardar información
+// GUARDAR INFORMACIÓN
 function saveData(key, data) {
   try {
     localStorage.setItem(key, JSON.stringify(data));
@@ -38,7 +42,7 @@ function saveData(key, data) {
   }
 }
 
-// Recuperar historial
+// RECUPERAR HISTORIAL
 let conversationHistory = loadData(HISTORY_KEY, [])
   .filter(item =>
     item &&
@@ -49,7 +53,7 @@ let conversationHistory = loadData(HISTORY_KEY, [])
   )
   .slice(-MAX_HISTORY);
 
-// Recuperar recuerdos
+// RECUPERAR RECUERDOS
 let memories = loadData(MEMORY_KEY, [])
   .filter(item => typeof item === "string")
   .slice(-MAX_MEMORIES);
@@ -57,7 +61,7 @@ let memories = loadData(MEMORY_KEY, [])
 saveData(HISTORY_KEY, conversationHistory);
 saveData(MEMORY_KEY, memories);
 
-// Guardar un recuerdo
+// GUARDAR UN RECUERDO
 function saveMemory(text) {
   const fact = text.trim();
 
@@ -71,13 +75,13 @@ function saveMemory(text) {
   return true;
 }
 
-// Borrar todos los recuerdos
+// BORRAR RECUERDOS
 function forgetMemories() {
   memories = [];
   saveData(MEMORY_KEY, memories);
 }
 
-// Mostrar recuerdos
+// MOSTRAR RECUERDOS
 function showMemories() {
   if (memories.length === 0) {
     addMessage(
@@ -96,12 +100,12 @@ function showMemories() {
   );
 }
 
-// Recuperar conversación al abrir NEXUS
+// RECUPERAR CONVERSACIÓN
 conversationHistory.forEach(item => {
   addMessage(item.content, item.role);
 });
 
-// Enviar mensajes
+// ENVIAR MENSAJES
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -113,7 +117,7 @@ form.addEventListener("submit", async (event) => {
 
   const lowerPrompt = prompt.toLowerCase();
 
-  // Guardar recuerdos
+  // GUARDAR RECUERDOS
   if (lowerPrompt.startsWith("recuerda que ")) {
     const fact = prompt.slice("recuerda que ".length).trim();
 
@@ -124,7 +128,7 @@ form.addEventListener("submit", async (event) => {
       );
     } else {
       addMessage(
-        "No he podido guardar ese recuerdo. Compruebe que no esté repetido y que no supere los 200 caracteres.",
+        "No he podido guardar ese recuerdo.",
         "assistant"
       );
     }
@@ -134,7 +138,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Consultar recuerdos
+  // CONSULTAR RECUERDOS
   if (lowerPrompt === "mis recuerdos") {
     showMemories();
     input.value = "";
@@ -142,7 +146,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Borrar recuerdos
+  // BORRAR RECUERDOS
   if (lowerPrompt === "olvida todos mis recuerdos") {
     forgetMemories();
 
@@ -156,7 +160,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Añadir mensaje al historial
+  // GUARDAR MENSAJE
   conversationHistory.push({
     role: "user",
     content: prompt
@@ -177,11 +181,10 @@ form.addEventListener("submit", async (event) => {
     "assistant"
   );
 
-  // Activar reactor
   setReactorThinking(true);
 
   try {
-    // Preparar recuerdos como contexto
+    // CONTEXTO DE MEMORIA
     const memoryContext = {
       role: "user",
       content:
@@ -192,7 +195,7 @@ form.addEventListener("submit", async (event) => {
         "\nUtiliza esta información como contexto cuando sea relevante."
     };
 
-    // Enviar petición al servidor
+    // CONECTAR CON EL SERVIDOR
     const response = await fetch(NEXUS_API, {
       method: "POST",
       headers: {
@@ -216,9 +219,10 @@ form.addEventListener("submit", async (event) => {
       throw new Error("NEXUS no ha recibido una respuesta válida.");
     }
 
+    // MOSTRAR RESPUESTA
     await typeMessage(loadingMessage, data.answer);
 
-    // Guardar respuesta de NEXUS
+    // GUARDAR RESPUESTA
     conversationHistory.push({
       role: "assistant",
       content: data.answer
@@ -230,7 +234,6 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Error de NEXUS:", error);
 
-    // Retirar mensaje fallido del historial
     conversationHistory.pop();
     saveData(HISTORY_KEY, conversationHistory);
 
@@ -238,7 +241,6 @@ form.addEventListener("submit", async (event) => {
       "Error de NEXUS: " + error.message;
 
   } finally {
-    // Desactivar reactor al terminar
     setReactorThinking(false);
 
     if (submitButton) submitButton.disabled = false;
@@ -246,12 +248,13 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-// Ajustar tamaño del cuadro de texto
+// AJUSTAR CUADRO DE TEXTO
 input.addEventListener("input", () => {
   input.style.height = "auto";
   input.style.height = `${input.scrollHeight}px`;
 });
-// Escritura progresiva de NEXUS
+
+// ESCRITURA PROGRESIVA
 async function typeMessage(element, text) {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -276,7 +279,8 @@ async function typeMessage(element, text) {
     messages.scrollTop = messages.scrollHeight;
   }
 }
-// Crear mensajes en pantalla
+
+// CREAR MENSAJES
 function addMessage(text, role) {
   const message = document.createElement("p");
 
@@ -291,4 +295,6 @@ function addMessage(text, role) {
   });
 
   return message;
+}
+
 }
