@@ -827,3 +827,32 @@ footer {
     text-shadow: 0 0 8px rgb(41 202 255 / 15%);
   }
 }
+/* NEXUS 1.1 - HOLOGRAPHIC PANELS */
+
+.side-panel {
+  background:
+    linear-gradient(
+      145deg,
+      rgb(13 43 65 / 82%),
+      rgb(3 14 27 / 94%)
+    );
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 0 22px rgb(41 202 255 / 12%),
+    inset 0 0 25px rgb(41 202 255 / 7%);
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+.side-panel:hover {
+  border-color: rgb(41 202 255 / 55%);
+
+  box-shadow:
+    0 0 28px rgb(41 202 255 / 18%),
+    inset 0 0 30px rgb(41 202 255 / 9%);
+}
